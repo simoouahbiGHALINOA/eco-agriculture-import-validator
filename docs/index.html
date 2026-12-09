@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECO Agriculture Import Validator</title>
+  <meta name="description" content="Agricultural field-catalog CSV validation with normalized accepted records and row-level rejection reports.">
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #102018; color: #e9f4eb; }
+    body { max-width: 860px; margin: 0 auto; padding: 3rem 1.25rem; line-height: 1.65; }
+    h1 { color: #9ce0a7; line-height: 1.15; } a { color: #b7d8ff; } code { color: #ffe2a8; }
+    .card { border: 1px solid #355642; border-radius: 12px; padding: 1rem 1.25rem; background: #172a20; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>ECO Agriculture Import Validator</h1>
+    <p>Preflight field-catalog CSV files with normalized output and clear row-level validation issues.</p>
+    <section class="card">
+      <h2>Field import pipeline</h2>
+      <p>Checks field identity, crop, planting date, hectares, and WGS84 coordinates. Quoted CSV fields and escaped quotes are supported.</p>
+      <p><code>POST /imports/validate</code> returns accepted records and rejected row reports without partially writing data.</p>
+    </section>
+    <p><a href="architecture.md">Architecture documentation</a> · <a href="https://github.com/simoouahbighalinoa/eco-agriculture-import-validator">Source repository</a></p>
+  </main>
+</body>
+</html>

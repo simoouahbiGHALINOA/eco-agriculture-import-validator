@@ -1,48 +1,36 @@
-# eco-agriculture-import-validator
+# ECO Agriculture Import Validator
 
-A typed batch-import pipeline with schema validation, normalization, and rejection reporting.
+Validates CSV field-catalog imports before they enter an agricultural information system. It returns normalized accepted rows and actionable row/column-level rejection details; it does not persist or partially apply imports.
 
-## Domain
+## Run and verify
 
-This repository implements a concrete agricultural operations design around fields and observation records.
+Requires Node.js 22 or newer.
 
-## Architecture
-
-- Domain-specific entity validation
-- Atomic JSON persistence with startup recovery
-- Immutable audit history
-- REST-style HTTP endpoints
-- Dependency-free runtime
-- Focused unit/integration tests
-- GitHub Actions CI
-
-## API
-
-Start with:
-
-```powershell
+```sh
 npm ci
+npm run check
+npm run lint
+npm test
 npm start
 ```
 
+By default the API listens on `127.0.0.1:4174`; override with `PORT`.
+
+## CSV contract
+
+Required headers (order may vary): `fieldId`, `crop`, `plantedOn`, `areaHectares`, `latitude`, `longitude`.
+
+- `fieldId` and `crop` must be non-empty; duplicate IDs in the same file are rejected.
+- `plantedOn` must be a real calendar date written as `YYYY-MM-DD`.
+- `areaHectares` must be greater than zero and at most 1,000,000.
+- Coordinates are validated against WGS84 latitude/longitude ranges.
+- CSV quoting, escaped quotes, commas in quoted fields, and CRLF line endings are supported.
+
+## HTTP interface
+
 - `GET /health`
-- `GET /fields`
-- `POST /fields`
+- `POST /imports/validate` with JSON body `{ "csv": "fieldId,crop,...\\nf-1,Maize,..." }`.
 
-Example:
+The response contains `totalRows`, normalized `accepted` records, and `rejected` issues with physical CSV row numbers. Invalid row data yields a successful validation report; malformed CSV/schema or malformed HTTP JSON yields `400`. Requests are capped at 2 MiB.
 
-```powershell
-curl.exe -H "Content-Type: application/json" -d "{\"id\":\"demo-1\",\"status\":\"active\"}" http://127.0.0.1:4173/fields
-```
-
-## Tests
-
-```powershell
-npm ci
-npm test
-npm run check
-```
-
-## Scope
-
-This is a complete standalone starter with real validation and persistence. It is not a hosted SaaS deployment, and external identity, scaling, and operator integrations are intentionally not included.
+See [architecture](docs/architecture.md) and the [project page](https://simoouahbighalinoa.github.io/eco-agriculture-import-validator/).
